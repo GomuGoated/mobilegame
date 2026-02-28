@@ -30,43 +30,50 @@ let joystickOffset = { x: 0, y: 0 };
 let paddleVelocity = 0;
 const PADDLE_MAX_SPEED = 8;
 
-// Set Canvas Resolution (Scaled for sharp rendering)
-function resizeCanvas() {
-    const rect = canvas.getBoundingClientRect();
-    canvas.width = rect.width;
-    canvas.height = rect.height;
-
-    // Position AI paddle
-    ai.x = canvas.width - 20 - PADDLE_WIDTH;
-}
-resizeCanvas();
-window.addEventListener('resize', resizeCanvas);
-
 // Game Objects
 const player = {
     x: 20,
-    y: (canvas.height - PADDLE_HEIGHT) / 2,
+    y: 0, // Initialized in resizeCanvas or reset
     width: PADDLE_WIDTH,
     height: PADDLE_HEIGHT,
     color: '#00f2ff'
 };
 
 const ai = {
-    x: canvas.width - 20 - PADDLE_WIDTH,
-    y: (canvas.height - PADDLE_HEIGHT) / 2,
+    x: 0, // Initialized in resizeCanvas
+    y: 0,
     width: PADDLE_WIDTH,
     height: PADDLE_HEIGHT,
     color: '#ff007b'
 };
 
 const ball = {
-    x: canvas.width / 2,
-    y: canvas.height / 2,
+    x: 0,
+    y: 0,
     size: BALL_SIZE,
     speedX: INITIAL_BALL_SPEED_X,
     speedY: INITIAL_BALL_SPEED_Y,
     color: '#ffffff'
 };
+
+// Set Canvas Resolution (Scaled for sharp rendering)
+function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width;
+    canvas.height = rect.height;
+
+    // Initialize positions based on new canvas size
+    player.y = (canvas.height - player.height) / 2;
+    ai.x = canvas.width - 20 - ai.width;
+    ai.y = (canvas.height - ai.height) / 2;
+
+    ball.x = canvas.width / 2;
+    ball.y = canvas.height / 2;
+
+    draw(); // Redraw on resize
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
 
 // Joystick Events
 function handleJoystickDown(e) {
